@@ -1,0 +1,52 @@
+<div class="auto-draft">
+  <div class="messages-panel">
+    <h2>Wiadomości klientów</h2>
+    <ul class="messages-list" aria-label="Lista wiadomości od klientów">
+      @for (msg of messages(); track msg.id) {
+        <li class="message-item" [class.selected]="selectedMessageId() === msg.id">
+          <div class="message-meta">
+            <span class="message-author">{{ msg.author }}</span>
+            <span class="message-time">{{ msg.timestamp }}</span>
+          </div>
+          <p class="message-content">{{ msg.content }}</p>
+          <button class="generate-btn" (click)="onGenerateDraft(msg)">
+            Generuj draft
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="draft-panel">
+    <h2>Propozycja odpowiedzi</h2>
+
+    <div
+      role="status"
+      aria-live="polite"
+      class="status-indicator"
+      [class.generating]="status() === 'generating'"
+      [class.error]="status() === 'error'"
+    >
+      @if (status() === 'searching-context') {
+        <span class="spinner" aria-hidden="true"></span>
+        Szukam kontekstu w bazie wiedzy...
+      }
+      @if (status() === 'generating') {
+        <span class="spinner" aria-hidden="true"></span>
+        Generuję odpowiedź...
+      }
+      @if (status() === 'error') {
+        <span class="error-icon" aria-hidden="true">⚠</span>
+        Nie udało się wygenerować odpowiedzi. Spróbuj ponownie.
+      }
+    </div>
+
+    <textarea
+      class="draft-textarea"
+      [value]="draftText()"
+      (input)="onDraftInput($event)"
+      placeholder="Kliknij 'Generuj draft' przy wybranej wiadomości..."
+      aria-label="Pole edycji odpowiedzi"
+    ></textarea>
+  </div>
+</div>
