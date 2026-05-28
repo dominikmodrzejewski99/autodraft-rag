@@ -1,0 +1,148 @@
+@use '../../styles/variables' as *;
+
+.auto-draft {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-xl;
+  padding: $space-xl;
+  max-width: $max-width;
+  margin: 0 auto;
+  font-family: sans-serif;
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  h2 {
+    margin: 0 0 $space-lg;
+    font-size: $font-xs;
+    font-weight: 600;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  &-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  &-item {
+    background: $color-surface;
+    border: 0.0625rem solid $color-border;
+    border-radius: $radius-md;
+    padding: $space-base;
+    transition: border-color 0.15s;
+
+    &.selected {
+      border-color: $color-primary;
+      background: $color-primary-light;
+    }
+
+    &-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: $space-xs;
+    }
+
+    &-author {
+      font-weight: 600;
+      font-size: $font-base;
+      color: $color-text;
+    }
+
+    &-time {
+      font-size: $font-xs;
+      color: $color-text-faint;
+    }
+
+    &-content {
+      margin: 0 0 $space-md;
+      font-size: $font-base;
+      color: $color-text-body;
+      line-height: 1.5;
+    }
+  }
+
+  &-btn {
+    background: $color-primary;
+    color: #fff;
+    border: none;
+    border-radius: $radius-sm;
+    padding: $space-xs $space-base;
+    font-size: $font-sm;
+    cursor: pointer;
+    transition: background 0.15s;
+
+    &:hover {
+      background: $color-primary-hover;
+    }
+  }
+
+  &-response {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &-status {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    font-size: $font-sm;
+    color: $color-text-muted;
+    margin-bottom: $space-sm;
+    min-height: $status-min-height;
+
+    &.generating {
+      color: $color-primary;
+    }
+
+    &.error {
+      color: $color-error;
+    }
+  }
+
+  &-spinner {
+    width: $spinner-size;
+    height: $spinner-size;
+    border: 0.125rem solid $color-border;
+    border-top-color: $color-primary;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+  }
+
+  &-error-icon {
+    flex-shrink: 0;
+    font-size: $font-base;
+    line-height: 1;
+  }
+
+  &-textarea {
+    flex: 1;
+    min-height: $textarea-min-height;
+    padding: $space-base;
+    border: 0.0625rem solid $color-border;
+    border-radius: $radius-md;
+    font-size: $font-base;
+    line-height: 1.6;
+    color: $color-text;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s;
+    font-family: inherit;
+
+    &:focus {
+      border-color: $color-primary;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

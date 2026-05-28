@@ -36,7 +36,7 @@ const MOCK_MESSAGES: ChatMessage[] = [
 @Component({
   selector: 'app-auto-draft',
   templateUrl: './auto-draft.component.html',
-  styleUrl: './auto-draft.component.css',
+  styleUrl: './auto-draft.component.scss',
 })
 export class AutoDraftComponent {
   private readonly service = inject(AutoDraftService);
